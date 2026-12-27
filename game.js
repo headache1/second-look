@@ -2,11 +2,11 @@
 const club={KCA:'Kansas City',ATL:'Atlanta',BAL:'Baltimore',MIN:'Minnesota',NYA:'NY Yankees',SFN:'San Francisco',CHA:'White Sox',TOR:'Toronto',CLE:'Cleveland',SEA:'Seattle'};
 const code={KCA:'KC',ATL:'ATL',BAL:'BAL',MIN:'MIN',NYA:'NYY',SFN:'SF',CHA:'CWS',TOR:'TOR',CLE:'CLE',SEA:'SEA'};
 const outcomes={
-  'K+SB2':['Stole second.','Witt struck out swinging as Garcia took second. A throw to first earlier in the sequence had not stopped him.','safe'],
+  'K+SB2':['Stole second.','Sale threw over to first. Garcia still took second as Witt struck out swinging.','safe'],
   '9/F89S':['No recorded attempt.','Cowser flied out to right to end the inning.','end'],
-  'SB2':['Stole second.','Chisholm stole second with New York up seven. The big lead lowered the forecast. Webb’s and Bailey’s histories lowered it further.','safe'],
-  'K+CS2(26)/DP':['Caught stealing second.','Peters struck out and Kirk threw Hill out at second to end the inning. The preseason card lacked enough history to make a call.','out'],
-  'DI.1-2':['Defensive indifference.','Naylor advanced to second. The scorer recorded defensive indifference, so this advance does not count as a steal attempt.','advance']
+  'SB2':['Stole second.','With New York up seven, a steal looked unlikely. The records for Webb and Bailey pushed the estimate lower. Chisholm went anyway.','safe'],
+  'K+CS2(26)/DP':['Caught stealing second.','Peters struck out and Kirk threw Hill out at second to end the inning. Hill had too few chances last year for a preseason forecast.','out'],
+  'DI.1-2':['Defensive indifference.','Naylor took second. The scorer ruled defensive indifference, so the play counts as no attempt.','advance']
 };
 const pitchCodes={B:'Ball',C:'Called strike',F:'Foul',S:'Swinging strike',X:'In play',1:'Throw to first'};
 let replay=0,blind=false,chosen=null;
@@ -28,7 +28,7 @@ function drawForecast(){
   const [runner,pitcher]=h;
   const reason=score.base===null?
     'Two more chances this season brought '+short(runner)+' to the 30 needed for a call.':
-    replay===4?'Cleveland trails by four in the ninth. The model puts little weight on a steal here.':
+    replay===4?'Cleveland trails by four in the ninth. A steal attempt is unlikely here.':
     'Runners tried for second in '+pitcher.k0+' of '+pitcher.n0+' chances against '+short(pitcher)+' in 2025.';
   put('verdict',signal?'Check coverage.':'Usual routine.');
   put('reason',reason);
@@ -36,7 +36,7 @@ function drawForecast(){
   bar('winter','Preseason',score.base??0,score.base===null?'Pass':pct(score.base));
   el('winter').classList.toggle('noForecast',score.base===null);
   document.querySelector('.gauge').style.setProperty('--cut',cut+'%');
-  put('mark','0–100% scale · Dashed line at the '+cut+'% check threshold');
+  put('mark','0–100% scale · Dashed line marks the '+cut+'% threshold');
 }
 function choose(i){
   replay=i;chosen=null;
@@ -74,7 +74,7 @@ function reveal(check){
   put('ask','Your call · '+(check?'Extra check':'Usual routine'));
   put('outcome',title);
   put('reveal',desc+' '+label+' at '+cut+'%.');
-  put('factor','With league-average pitcher and catcher histories, the same model reads '+pct(score.neutral)+' instead of '+pct(score.p)+'.');
+  put('factor','With league averages for both pitcher and catcher, the estimate is '+pct(score.neutral)+' instead of '+pct(score.p)+'.');
   el('result').hidden=false;
   el('replay').classList.add('revealed');
   el('stadium').dataset.state=state;
@@ -82,7 +82,7 @@ function reveal(check){
   put('fieldLabel',title+' '+desc);
   put('source','Retrosheet  /  '+e.gid+'  /  Play '+e.pn+'  /  '+book.event);
   put('play',h[0].name+' started on first');
-  put('railTitle','Recorded sequence');
+  put('railTitle','How the play unfolded');
   el('rail').replaceChildren();
   let going=false,blocked=false;
   for(const ch of book.pitches){

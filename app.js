@@ -71,16 +71,16 @@ function showCard(){
   showPlan(state,current);
   if(!current){
     put('call','No call.');
-    put('cue','Too little runner history. Ask the bench for a read.');
+    put('cue','Ask the bench for a read on this runner.');
     put('chance',(a.n0+a.n1)+'/30');
-    put('chanceLabel','prior starts toward the minimum');
+    put('chanceLabel','chances on record');
     put('base','No forecast issued');
     put('jump','No call · Back to card ↑');
     return;
   }
   const signal=current.p>=cut/100;
-  put('call',signal?'Check the runner.':'Usual routine.');
-  put('cue',signal?'Confirm who covers second before the first pitch.':'Stay with the pitch plan. Keep normal coverage.');
+  put('call',signal?'Check coverage.':'Usual routine.');
+  put('cue',signal?'Confirm who covers second before the first pitch.':'Stick to the pitch plan and your usual coverage.');
   if(Math.abs(current.p-cut/100)<.005) put('cue','Borderline. The unrounded estimate is '+(signal?'at or above ':'below ')+cut+'%. Use your scouting read.');
   put('chance',pct(current.p));
   put('chanceLabel','chance of an attempt on the next play');
@@ -121,43 +121,43 @@ function showPlan(state,current){
     }
     el('matrix').append(table);
   }
-  put('matrixKey',current?'✓ Check at '+cut+'% or above. A dot means usual coverage. The outline marks this play.':'Fewer than 30 runner starts. No calls for this matchup.');
+  put('matrixKey',current?'✓ Check at '+cut+'% or above. A dot means usual coverage. The outline marks this play.':'No forecast until the runner has 30 chances.');
   el('history').replaceChildren();
   for(const [h,role] of [[a,'Runner'],[p,'Pitcher'],[b,'Compare'],[c,'Catcher']]){
     const tr=el('history').insertRow();
     for(const value of [h.name+' · '+role,historyText(h,0),historyText(h,1)]) tr.insertCell().textContent=value;
   }
-  const note=current?'With league-average pitcher and catcher histories, this card reads '+pct(current.neutral)+'. ':'';
-  put('explain',note+'Only earlier days count. Small samples lean toward the league rate. A dash means no prior chances.');
+  const note=current?'With league averages for the pitcher and catcher, the estimate is '+pct(current.neutral)+'. ':'';
+  put('explain',note+'Only earlier days count. With fewer chances, the league rate carries more weight. A dash means no chances.');
 }
 function showEvidence(){
   const cut=+radio('cut'),x=r.alarms[cut],extra=r.added[cut];
   put('preview','2026 test · At '+cut+'%, '+fmt(x.hits)+' of '+fmt(x.n)+' checks flagged an attempt in situations both cards could score.');
   put('finding','+'+fmt(x.hits-x.same));
-  put('headlineEvidence','more attempts flagged than the preseason card at the same '+fmt(x.n)+' checks. '+fmt(x.n-x.hits)+' alerts came without a recorded attempt.');
+  put('headlineEvidence','more attempts flagged than the preseason card with '+fmt(x.n)+' checks each. The game-day card also flagged '+fmt(x.n-x.hits)+' plays with no recorded attempt.');
   put('gain',fmt(x.hits-x.same)+' more attempts flagged at the same workload');
-  put('proof','On '+fmt(r.n)+' starts both cards could score, the full matchup flagged '+fmt(x.hits)+' of '+fmt(r.attempts)+' attempts. The preseason card flagged about '+fmt(x.same)+' with the same '+fmt(x.n)+' checks.');
+  put('proof','Both cards could score '+fmt(r.n)+' situations. With '+fmt(x.n)+' checks each, the game-day card flagged '+fmt(x.hits)+' of '+fmt(r.attempts)+' attempts. The preseason card flagged about '+fmt(x.same)+'.');
   for (const [id,name,n] of [['full','Full matchup',x.hits],['mid','Runner update',x.runnerUpdate],['prior','Preseason',x.same]])
     bar(id,name,n/r.attempts,fmt(n));
   put('offline','Scale: 0 to '+fmt(r.attempts)+' attempts. Earlier models ranked after the season, with ties averaged and totals rounded. '+(cut===15?'Extra attempts flagged: '+r.extraCI.map(fmt).join('–')+' (95% game bootstrap).':''));
-  put('line','At '+cut+'% · common starts');
+  put('line','Game day at '+cut+'%');
   el('counts').replaceChildren();
-  for(const [title,count] of [['Checks called',x.n],['Checks without an attempt',x.n-x.hits],['Attempts missed',r.attempts-x.hits],['Attempts per 100 checks',100*x.hits/x.n]]){
+  for(const [title,count] of [['Coverage checks',x.n],['Checks without an attempt',x.n-x.hits],['Attempts missed',r.attempts-x.hits],['Attempts per 100 checks',100*x.hits/x.n]]){
     const dt=document.createElement('dt'),dd=document.createElement('dd');
     dt.textContent=title;dd.textContent=fmt(count);el('counts').append(dt,dd);
   }
-  put('added','Beyond that comparison, '+fmt(r.new)+' more starts became scorable as runners reached 30 chances. The card flagged '+fmt(extra[1])+' of '+fmt(r.newY)+' attempts there with '+fmt(extra[0])+' extra checks.');
-  put('fair','Using the same '+cut+'% probability line instead of the same check count, the preseason card issued '+fmt(x.runnerN)+' alerts and flagged '+fmt(x.runnerHits)+' attempts on common starts. The equal-workload ranking above only uses season totals for evaluation.');
+  put('added','As runners reached 30 chances, the card could score '+fmt(r.new)+' more situations outside this comparison. It flagged '+fmt(extra[1])+' of '+fmt(r.newY)+' attempts in those situations with '+fmt(extra[0])+' extra checks.');
+  put('fair','What if both cards use '+cut+'%? The preseason card would flag '+fmt(x.runnerHits)+' attempts in '+fmt(x.runnerN)+' checks. The game-day card would flag '+fmt(x.hits)+' in '+fmt(x.n)+'. Only the equal-count comparison above ranks forecasts after the season.');
 }
 function notes(){
-  put('auditLine','Trained on 2024–25. On the same 2026 starts, probability error (Brier score) fell from '+fixed(r.brier[1])+' to '+fixed(r.brier[2])+'. These data measure detection. A field trial would be needed to measure prevention.');
+  put('auditLine','The models used 2024–25 records for training. On the same 2026 plays, forecast error (Brier score) fell from '+fixed(r.brier[1])+' to '+fixed(r.brier[2])+'. A field trial would tell us whether reminders help prevent steals.');
   for(const [lo,hi,n,p,k] of r.allBands){
     const tr=el('calibration').insertRow();
     for(const v of [lo+'–<'+hi+'%',fmt(n),pct(p),pct(k/n)]) tr.insertCell().textContent=v;
   }
-  put('coverage','Fit on 2024–25 records, then tested on '+fmt(r.supported)+' of '+fmt(r.total)+' starts in 2026 ('+pct(r.supported/r.total)+'). The '+fmt(r.total-r.supported)+' passes included '+fmt(r.allAttempts-r.supportedY)+' attempts.');
-  put('score','Brier score measures average squared probability error. Lower is better. On common starts: preseason '+fixed(r.brier[1])+', runner update '+fixed(r.midBrier)+', full matchup '+fixed(r.brier[2])+'.');
-  put('ci','Full minus preseason: '+fixed(r.delta)+' (95% interval '+r.gameCI.map(fixed).join(' to ')+'). We resampled '+fmt(r.games)+' whole games 2,000 times. The interval describes the average difference, not a player’s individual risk.');
+  put('coverage','The game-day card could score '+fmt(r.supported)+' of '+fmt(r.total)+' situations in 2026 ('+pct(r.supported/r.total)+'). The other '+fmt(r.total-r.supported)+' had too little runner history. They included '+fmt(r.allAttempts-r.supportedY)+' attempts.');
+  put('score','Brier score measures average squared probability error. Lower is better. On the same plays, the preseason card scored '+fixed(r.brier[1])+', the runner update '+fixed(r.midBrier)+' and the full matchup '+fixed(r.brier[2])+'.');
+  put('ci','The change in Brier score from preseason to full matchup was '+fixed(r.delta)+' (95% interval '+r.gameCI.map(fixed).join(' to ')+'). We resampled '+fmt(r.games)+' whole games 2,000 times. The interval measures uncertainty in the average difference across plays.');
 }
 function setCard(e=def){
   for(const id of ['runner','pitcher']) el(id).value=e[id];

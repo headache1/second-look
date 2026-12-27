@@ -24,8 +24,8 @@
   <section id="replay" aria-labelledby="headline">
     <div class="opening">
       <div><p class="gameLabel">2026 MLB &nbsp; / &nbsp; Five real plays</p>
-        <h1 id="headline">Would you check the runner?</h1>
-        <p>You're catching. Confirm who covers second before the first pitch or keep the usual routine?</p>
+        <h1 id="headline">Would you check coverage?</h1>
+        <p>You're catching. Do you confirm who covers second before the first pitch or stick to your routine?</p>
       </div>
       <button id="blind" aria-pressed="false">Hide forecast</button>
     </div>
@@ -96,7 +96,7 @@
             <p id="mark">0–100% scale · Check at 15%</p>
           </figure>
         </div>
-        <p id="blindPrompt" hidden>The forecast is hidden. Make your call to see both estimates and the recorded play.</p>
+        <p id="blindPrompt" hidden>Make your call to reveal both forecasts and the play.</p>
         <div class="actions">
           <p id="ask">Make your call to see what happened</p>
           <div class="choices" role="group" aria-labelledby="ask">
@@ -110,7 +110,7 @@
         <div class="advance"><button id="next">Next play →</button><button id="load">Open scout card</button></div>
       </div>
     </div>
-    <div class="record"><span id="source"></span><span>Selected cases · Diagram shows base changes, not player tracking.</span></div>
+    <div class="record"><span id="source"></span><span>Selected plays · The diagram shows base changes only. No tracking data.</span></div>
     <div class="bridge"><strong id="finding"></strong><p id="headlineEvidence"></p><a href="#test">See the season test ↓</a></div>
   </section>
   <div class="headline" id="card"><div><p class="tag">Scout card &nbsp;/&nbsp; Editable scenario</p>
@@ -132,7 +132,7 @@
           <div class="bar" id="there"><span></span><div aria-hidden="true"><i></i></div><b></b></div>
           <div class="axis"><span>0%</span><span id="edge">15% check line</span><span>100%</span></div>
         </figure>
-        <div id="pass" hidden><b>Hold the call</b><p>Fewer than 30 prior chances. Check recent film and the bench report instead.</p></div>
+        <div id="pass" hidden><b>Hold the call</b><p>The runner has fewer than 30 chances on record. Check the scouting report.</p></div>
         <div class="switchrow"><span id="base"></span><button id="swap"></button></div>
       </div>
     </article>
@@ -167,7 +167,7 @@
       <a href="#card" id="jump"></a>
     </section>
   </div>
-  <p class="definition">A check means confirming coverage at second. We count a steal or caught stealing on the first recorded play, which can span several pitches. Scenarios use records through the previous day. This is a historical planning tool.</p>
+  <p class="definition">A check means confirming who covers second. An attempt counts whether the runner makes it or gets thrown out. The first recorded play can span several pitches. These scenarios use records through the day before the game.</p>
   <section id="plan">
     <div class="dugout">
       <div><p class="tag">Pocket guide &nbsp;/&nbsp; Active pitcher</p>
@@ -176,8 +176,8 @@
         <div id="matrix"></div>
         <p class="fine" id="matrixKey"></p>
       </div>
-      <div><p class="tag">Behind the call</p><h3>Attempts by player role</h3>
-        <table class="history"><caption>Attempts / eligible starts</caption><thead><tr><th>Player</th><th>2025</th><th>2026 to date</th></tr></thead><tbody id="history"></tbody></table>
+      <div><p class="tag">Behind the call</p><h3>How often did runners go?</h3>
+        <table class="history"><caption>Attempts / chances with each player in this role</caption><thead><tr><th>Player</th><th>2025</th><th>2026 to date</th></tr></thead><tbody id="history"></tbody></table>
         <p class="fine" id="explain"></p>
       </div>
     </div>
@@ -188,7 +188,7 @@
     <p class="lead" id="proof"></p>
     <div class="evidence">
       <figure data-picture aria-labelledby="budget">
-        <figcaption id="budget">Attempts flagged at equal workload</figcaption>
+        <figcaption id="budget">Attempts flagged with the same number of checks</figcaption>
         <div class="bar" id="full"><span>Full matchup</span><div aria-hidden="true"><i></i></div><b></b></div>
         <div class="bar" id="mid"><span>Runner update</span><div aria-hidden="true"><i></i></div><b></b></div>
         <div class="bar" id="prior"><span>Preseason</span><div aria-hidden="true"><i></i></div><b></b></div>
@@ -198,16 +198,16 @@
     </div>
     <p id="added"></p>
     <p class="auditLine" id="auditLine"></p>
-    <details><summary>Check the forecasts, sample and uncertainty</summary>
+    <details><summary>How accurate were the forecasts?</summary>
       <div class="notes">
-        <div><h3>How close were the forecasts?</h3><table><caption>All supported 2026 starts, including newly covered runners</caption>
+        <div><h3>Forecasts and actual attempts</h3><table><caption>All 2026 situations the game-day card could score</caption>
           <thead><tr><th>Range</th><th>Starts</th><th>Model</th><th>Actual</th></tr></thead>
-          <tbody id="calibration"></tbody></table><p class="fine">The highest group averaged 37.8% predicted and 36.0% observed. Treat estimates near a check line with caution.</p></div>
-        <div><h3>One season forward</h3><p id="coverage"></p><p id="score"></p><p id="ci"></p></div>
+          <tbody id="calibration"></tbody></table><p class="fine">In the highest group, the model predicted 37.8% on average. Runners went 36.0% of the time. Treat forecasts near the threshold as close calls.</p></div>
+        <div><h3>Testing on the next season</h3><p id="coverage"></p><p id="score"></p><p id="ci"></p></div>
       </div>
-      <p>All models see outs, pitcher hand, score and whether it’s the seventh inning or later. The preseason card freezes the runner’s prior year. The next version updates the runner each morning. The full matchup adds pitcher and catcher histories. Smaller samples get pulled toward the prior season’s league rate. We have no injury reports, lead measurements or live tracking.</p>
+      <p>All three models use the score, outs, the pitcher’s throwing hand and whether it’s the seventh inning or later. The preseason card uses last season’s runner history. The second model updates that history daily. The full matchup adds pitcher and catcher records. When a player has few chances, the estimate leans more on last season’s league rate. The models have no injury reports, measurements of the runner’s lead or live tracking.</p>
       <p id="fair"></p>
-      <p>These are scenarios for a pregame discussion. We cannot tell whether a signal would prevent a steal or save a run. Scoring decisions, including defensive indifference, affect the label.</p>
+      <p>Use the card to plan before a game. These records can’t tell us whether a reminder would prevent a steal or save a run. The official scoring matters, too. An advance on defensive indifference doesn’t count as a steal attempt.</p>
     </details>
   </section>
 </main>
