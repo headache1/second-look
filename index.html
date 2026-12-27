@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Look · A catcher’s guide to the steal</title>
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="game.css">
+<script defer src="data.js"></script>
+<script defer src="predict.js"></script>
+<script defer src="book.js"></script>
+<script defer src="game.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#runner">Skip to runner</a>
+<header><div class="wrap mast">
+  <a class="brand" href="#replay"><svg viewBox="0 0 42 42" width="39" height="39" aria-hidden="true"><path d="M21 1 41 21 21 41 1 21Z" fill="#104636"/><path d="M10 21 21 10 32 21M13 28 21 20 29 28" fill="none" stroke="#dcfa75" stroke-width="4"/></svg>Second Look</a>
+  <nav aria-label="Page sections"><a href="#replay">Game replay</a><a href="#card">Scout card</a><a href="#test">Season test</a></nav>
+  <button class="print" id="printPlay" aria-label="Print this play and season test"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg>Print replay</button>
+</div></header>
+<main class="wrap">
+  <section id="replay" aria-labelledby="headline">
+    <div class="opening">
+      <div><p class="gameLabel">2026 MLB &nbsp; / &nbsp; Five real plays</p>
+        <h1 id="headline">Would you check the runner?</h1>
+        <p>You're catching. Confirm who covers second before the first pitch or keep the usual routine?</p>
+      </div>
+      <button id="blind" aria-pressed="false">Hide forecast</button>
+    </div>
+    <div id="steps" role="group" aria-label="Choose a real play"></div>
+    <div class="gameBox">
+      <div class="stadium" id="stadium">
+        <div id="gameScore"><strong id="away"></strong><span id="half"></span><strong id="home"></strong></div>
+        <div class="diamond">
+          <svg viewBox="0 0 560 345" role="img" aria-labelledby="fieldLabel">
+            <title id="fieldLabel">Runner on first base</title>
+            <defs>
+              <pattern id="turf" width="54" height="54" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+                <rect width="27" height="54" fill="#75ba80" opacity=".105"/>
+              </pattern>
+              <pattern id="turf2" width="54" height="54" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+                <rect width="27" height="54" fill="#90c69c" opacity=".055"/>
+              </pattern>
+              <path id="outline" d="M280 311 37 117C107 47 197 18 280 18S453 47 523 117Z"/>
+              <path id="basebag" d="M-10 0 0-8 10 0 0 8Z"/>
+              <linearGradient id="lawn" x2="0" y2="1"><stop stop-color="#1d604c"/><stop offset="1" stop-color="#31835d"/></linearGradient>
+              <linearGradient id="dirt" x2="0" y2="1"><stop stop-color="#d7a375"/><stop offset="1" stop-color="#b9744c"/></linearGradient>
+            </defs>
+            <g fill="none" stroke="#779989">
+              <path d="M5 100Q274-103 555 100" stroke-width="9" stroke-dasharray="1 3" opacity=".34"/>
+              <path d="M14 96C78 31 183-4 280-4S482 31 546 96" opacity=".6"/>
+              <path d="M19 109C91 32 195 5 280 5S469 32 541 109" stroke-width="8" stroke-dasharray="2 3" opacity=".55"/>
+              <path d="M18 130 270 332M542 130 290 332" stroke-dasharray="3 5" opacity=".6"/>
+            </g>
+            <use href="#outline" fill="url(#lawn)" stroke="#8fb293" stroke-width="3"/>
+            <use href="#outline" fill="url(#turf)"/><use href="#outline" fill="url(#turf2)"/>
+            <path d="M39 119C109 50 198 21 280 21S451 50 521 119" stroke="#9c7452" stroke-width="9" fill="none"/>
+            <path d="M116 181C171 69 389 69 444 181L280 311Z" fill="url(#dirt)"/>
+            <path d="M152 190 280 88 408 190 280 292Z" fill="#2a7753"/>
+            <path d="M152 190 280 88 408 190 280 292Z" fill="url(#turf)"/>
+            <path d="M152 190 280 88 408 190 280 292Z" fill="url(#turf2)"/>
+            <g stroke="#fef8d8" stroke-width="2" fill="none">
+              <path d="M27 109 280 311 533 109M132 193 280 75 428 193"/>
+              <path d="M309 300 420 211" stroke-width="1.3"/>
+            </g>
+            <g fill="#d6a175"><ellipse cx="280" cy="194" rx="23" ry="17"/><ellipse cx="280" cy="311" rx="22" ry="17"/></g>
+            <path d="M271 307h18v6l-9 6-9-6Z" fill="#fff"/>
+            <path d="M264 301v18h-9v-18h9m32 0v18h9v-18h-9" fill="none" stroke="white"/>
+            <path d="M274 194h12" stroke="white" stroke-width="4"/>
+            <g fill="white"><use href="#basebag" x="132" y="193"/><use href="#basebag" x="280" y="75"/><use href="#basebag" x="428" y="193"/></g>
+            <g font-weight="800" font-size="16" text-anchor="middle" fill="#fff">
+              <text x="280" y="50">2B</text><text x="466" y="200">1B</text>
+            </g>
+            <path class="pathline" d="M415 167 307 81" fill="none" stroke="#e6ff82" stroke-width="4" stroke-dasharray="8 7"/>
+            <path class="pathline" d="m299 75 20 4-12 13Z" fill="#e6ff82"/>
+            <g id="runnerDot">
+              <circle r="23" fill="#dfff78" opacity=".32"/><circle r="13" fill="#e6ff82" stroke="#103527" stroke-width="3"/>
+              <path id="cross" d="M-5-5 5 5M5-5-5 5" stroke="#14291f" stroke-width="3"/>
+            </g>
+          </svg>
+          <div class="fieldTag" id="diamondTag"></div>
+        </div>
+        <div class="lineup"><div>Pitcher<b id="armName"></b></div><div>Catcher<b id="gloveName"></b></div><div>At bat<b id="batName"></b></div></div>
+      </div>
+      <div class="reading">
+        <p id="situation"></p>
+        <h2 id="play"></h2>
+        <div id="forecast">
+          <p id="thought"><strong id="verdict"></strong> <span id="reason"></span></p>
+          <figure data-picture aria-labelledby="estimateLabel" class="gauge">
+            <figcaption id="estimateLabel">Chance of a steal attempt at second</figcaption>
+            <div class="bar" id="today"><span>Game day</span><div aria-hidden="true"><i></i></div><b></b></div>
+            <div class="bar" id="winter"><span>Preseason</span><div aria-hidden="true"><i></i></div><b></b></div>
+            <p id="mark">0–100% scale · Check at 15%</p>
+          </figure>
+        </div>
+        <p id="blindPrompt" hidden>The forecast is hidden. Make your call to see both estimates and the recorded play.</p>
+        <div class="actions">
+          <p id="ask">Make your call to see what happened</p>
+          <div class="choices" role="group" aria-labelledby="ask">
+            <button id="yes" aria-pressed="false">Extra check</button><button id="no" aria-pressed="false">Usual routine</button>
+          </div>
+        </div>
+      </div>
+      <div id="result" hidden>
+        <div aria-live="polite"><h3 id="outcome"></h3><p id="reveal"></p></div>
+        <div id="sequence"><p id="railTitle">Scorebook sequence</p><ol id="rail"></ol><p id="factor"></p></div>
+        <div class="advance"><button id="next">Next play →</button><button id="load">Open scout card</button></div>
+      </div>
+    </div>
+    <div class="record"><span id="source"></span><span>Selected cases · Diagram shows base changes, not player tracking.</span></div>
+    <div class="bridge"><strong id="finding"></strong><p id="headlineEvidence"></p><a href="#test">See the season test ↓</a></div>
+  </section>
+  <div class="headline" id="card"><div><p class="tag">Scout card &nbsp;/&nbsp; Editable scenario</p>
+  <h2>Compare two pitchers</h2></div>
+  <button class="print" id="print">Print scout card</button></div>
+  <div class="grid">
+    <p id="problem" role="alert" hidden></p>
+    <article class="answer" aria-live="polite" aria-atomic="true">
+      <div class="pitch">
+        <img src="field.svg" alt="" width="380" height="303">
+        <div class="signal"><p class="tag" id="who"></p><h2 id="call"></h2>
+        <p id="cue"></p><p id="duel"></p></div>
+        <div class="risk"><strong id="chance"></strong><span id="chanceLabel"></span></div>
+      </div>
+      <div class="contrast">
+        <figure data-picture aria-labelledby="comparison" id="bars">
+          <figcaption id="comparison">Same runner, two pitchers</figcaption>
+          <div class="bar" id="here"><span></span><div aria-hidden="true"><i></i></div><b></b></div>
+          <div class="bar" id="there"><span></span><div aria-hidden="true"><i></i></div><b></b></div>
+          <div class="axis"><span>0%</span><span id="edge">15% check line</span><span>100%</span></div>
+        </figure>
+        <div id="pass" hidden><b>Hold the call</b><p>Fewer than 30 prior chances. Check recent film and the bench report instead.</p></div>
+        <div class="switchrow"><span id="base"></span><button id="swap"></button></div>
+      </div>
+    </article>
+    <section class="setup" aria-label="Scenario controls">
+      <div class="setuphead"><h2>Game situation</h2><button id="reset">Reset</button></div>
+      <div class="pair">
+        <div><label for="runner">Runner on first</label><select id="runner"></select></div>
+        <div><label for="date">As of game day</label><input type="date" id="date" min="2026-03-25" max="2026-09-27" value="2026-07-01" required></div>
+      </div>
+      <div class="pair">
+        <div><label for="pitcher">Pitcher</label><select id="pitcher"></select></div>
+        <div><label for="other">Compare with</label><select id="other"></select></div>
+      </div>
+      <div class="pair">
+        <div><label for="catcher">Catcher</label><select id="catcher"></select></div>
+        <fieldset><legend>Outs</legend><div class="seg">
+          <label><input type="radio" value="0" name="outs"><span>0</span></label>
+          <label><input type="radio" value="1" name="outs" checked><span>1</span></label>
+          <label><input type="radio" value="2" name="outs"><span>2</span></label>
+        </div></fieldset>
+      </div>
+      <div class="pair">
+        <div><label for="inning">Inning</label><select id="inning"><option value="6">1st–6th</option><option value="7" selected>7th or later</option></select></div>
+        <div><label for="margin">Batting team</label><select id="margin"></select></div>
+      </div>
+      <fieldset class="threshold"><legend>Signal at or above</legend><div class="seg">
+        <label><input type="radio" name="cut" value="10"><span>10%</span></label>
+        <label><input type="radio" name="cut" value="15" checked><span>15%</span></label>
+        <label><input type="radio" name="cut" value="20"><span>20%</span></label>
+      </div></fieldset>
+      <p class="fine" id="preview"></p>
+      <a href="#card" id="jump"></a>
+    </section>
+  </div>
+  <p class="definition">A check means confirming coverage at second. We count a steal or caught stealing on the first recorded play, which can span several pitches. Scenarios use records through the previous day. This is a historical planning tool.</p>
+  <section id="plan">
+    <div class="dugout">
+      <div><p class="tag">Pocket guide &nbsp;/&nbsp; Active pitcher</p>
+        <h2 id="planTitle">When to signal</h2>
+        <p id="brief"></p>
+        <div id="matrix"></div>
+        <p class="fine" id="matrixKey"></p>
+      </div>
+      <div><p class="tag">Behind the call</p><h3>Attempts by player role</h3>
+        <table class="history"><caption>Attempts / eligible starts</caption><thead><tr><th>Player</th><th>2025</th><th>2026 to date</th></tr></thead><tbody id="history"></tbody></table>
+        <p class="fine" id="explain"></p>
+      </div>
+    </div>
+  </section>
+  <section id="test">
+    <p class="tag">Season test &nbsp;/&nbsp; 2026 regular season</p>
+    <h2 id="gain"></h2>
+    <p class="lead" id="proof"></p>
+    <div class="evidence">
+      <figure data-picture aria-labelledby="budget">
+        <figcaption id="budget">Attempts flagged at equal workload</figcaption>
+        <div class="bar" id="full"><span>Full matchup</span><div aria-hidden="true"><i></i></div><b></b></div>
+        <div class="bar" id="mid"><span>Runner update</span><div aria-hidden="true"><i></i></div><b></b></div>
+        <div class="bar" id="prior"><span>Preseason</span><div aria-hidden="true"><i></i></div><b></b></div>
+        <p class="fine" id="offline">Ranked after the season. Bars start at 0.</p>
+      </figure>
+      <div id="cost"><h3 id="line"></h3><dl id="counts"></dl></div>
+    </div>
+    <p id="added"></p>
+    <p class="auditLine" id="auditLine"></p>
+    <details><summary>Check the forecasts, sample and uncertainty</summary>
+      <div class="notes">
+        <div><h3>How close were the forecasts?</h3><table><caption>All supported 2026 starts, including newly covered runners</caption>
+          <thead><tr><th>Range</th><th>Starts</th><th>Model</th><th>Actual</th></tr></thead>
+          <tbody id="calibration"></tbody></table><p class="fine">The highest group averaged 37.8% predicted and 36.0% observed. Treat estimates near a check line with caution.</p></div>
+        <div><h3>One season forward</h3><p id="coverage"></p><p id="score"></p><p id="ci"></p></div>
+      </div>
+      <p>All models see outs, pitcher hand, score and whether it’s the seventh inning or later. The preseason card freezes the runner’s prior year. The next version updates the runner each morning. The full matchup adds pitcher and catcher histories. Smaller samples get pulled toward the prior season’s league rate. We have no injury reports, lead measurements or live tracking.</p>
+      <p id="fair"></p>
+      <p>These are scenarios for a pregame discussion. We cannot tell whether a signal would prevent a steal or save a run. Scoring decisions, including defensive indifference, affect the label.</p>
+    </details>
+  </section>
+</main>
+<footer><div class="wrap"><b>Second Look &nbsp; / &nbsp; Historical prototype</b>
+  <p>The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".</p>
+  <a href="https://www.retrosheet.org/downloads/plays.html">Play definitions</a> &nbsp; · &nbsp; <a href="https://www.retrosheet.org/notice.txt">Data notice</a>
+</div></footer>
+<noscript>Enable JavaScript to run this offline card.</noscript>
+</body></html>

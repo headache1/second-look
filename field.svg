@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 303" fill="none">
+  <defs>
+    <pattern id="grass" width="34" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="17" height="20" fill="#fff" opacity=".048"/>
+    </pattern>
+    <path id="fan" d="M190 276 19 105Q190-60 361 105Z"/>
+    <path id="bag" d="M-8 0 0-8 8 0 0 8Z"/>
+  </defs>
+  <g stroke="#7bbda7" opacity=".36">
+    <path d="M4 90Q190-91 376 90M10 96Q190-78 370 96"/>
+    <path d="M5 129 172 296M375 129 208 296M190 1V280" stroke-dasharray="3 5"/>
+  </g>
+  <use href="#fan" fill="#236147"/>
+  <use href="#fan" fill="url(#grass)" stroke="#60a788" stroke-width="2"/>
+  <path d="M19 105Q190-60 361 105" stroke="#c3dace" stroke-width="9" opacity=".15"/>
+  <path d="M91 177C116 96 264 96 289 177L190 276Z" fill="#c08355"/>
+  <path d="M119 188 190 117 261 188 190 259Z" fill="#236147"/>
+  <path d="M119 188 190 117 261 188 190 259Z" fill="url(#grass)"/>
+  <circle cx="190" cy="188" r="17" fill="#cb9165"/>
+  <path d="M185 188H195" stroke="#fff" stroke-width="3"/>
+  <circle cx="190" cy="276" r="16" fill="#bb8056"/>
+  <path d="M11 97 190 276 369 97M102 188 190 100 278 188" stroke="#fffbec" stroke-width="2"/>
+  <path d="M172 270v13h8M208 270v13h-8M184 271h12v6l-6 5-6-5Z" stroke="white"/>
+  <use href="#bag" x="102" y="188" fill="#fff"/>
+  <use href="#bag" x="190" y="100" fill="#fff"/>
+  <circle cx="278" cy="188" r="21" fill="#e2ff69" opacity=".25"/>
+  <circle cx="278" cy="188" r="12" fill="#e2ff69" stroke="#103527" stroke-width="3"/>
+  <path d="M284 165Q276 108 213 97" stroke="#e2ff69" stroke-width="4" stroke-dasharray="7 5"/>
+  <path d="m224 89-18 7 15 12" fill="#e2ff69"/>
+  <g fill="#f3ffef" font-family="Arial,sans-serif" font-weight="bold" font-size="14" letter-spacing="1" text-anchor="middle">
+    <text x="190" y="81">2B</text><text x="314" y="193" fill="#e2ff69">1B</text>
+  </g>
+</svg>

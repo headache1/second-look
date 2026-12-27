@@ -1,0 +1,190 @@
+/* The forecast and historical record share the same plate appearance. */
+body{font-family:Figtree,"Segoe UI",sans-serif;--paper:#f6f6f0;--ink:#112f26;--muted:#4c635a}
+.mast{height:72px}
+nav{font-size:16px;margin-right:4%}
+.brand{font-size:27px}
+.brand svg{width:36px;height:36px}
+#replay{padding:32px 0 0;margin:0;border:0}
+.opening,.bridge,.advance,.record,#gameScore,.lineup{display:flex;align-items:center;justify-content:space-between}
+.opening{gap:15px;align-items:flex-end;margin-bottom:24px}
+.gameLabel,#situation,.tag{font:680 14px/1.4 Figtree,"Segoe UI",sans-serif;color:#34644d;text-transform:none;letter-spacing:.01em}
+h1{font-size:clamp(39px,4.2vw,61px);font-weight:730;letter-spacing:-.052em;margin:6px 0}
+.opening p:last-child{font-size:18px;color:var(--muted)}
+#blind{color:var(--green);font-weight:650;font-size:15px;border-bottom:1px solid #99aa9b;margin:0 0 3px;white-space:nowrap}
+#steps{gap:0;margin:0;width:100%;display:flex;padding:0}
+#steps button{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;font:650 15px/1.2 Figtree,sans-serif;background:transparent;padding:13px 0 15px;border-radius:0;border:0;border-top:1px solid #cbd6cb;white-space:nowrap}
+#steps button span{display:grid;place-items:center;font-size:13px;width:22px;height:22px;color:#436454;border-radius:50%;background:#e2e8dd}
+#steps button[aria-pressed=true]{background:#113d32;border-color:transparent;color:white;border-radius:13px 13px 0 0}
+#steps button[aria-pressed=true] span{background:var(--lime);color:#123425}
+#steps button:focus-visible{outline-offset:-4px}
+.gameBox{display:grid;grid-template-columns:1.15fr 1fr;border-radius:0 0 18px 18px;box-shadow:0 1px 0 #122e2124;background:white;overflow:hidden}
+.stadium{display:flex;flex-direction:column;justify-content:center;color:#f6f9ed;background:radial-gradient(ellipse at center,#1d5746,#103c31 75%);padding:22px 30px 20px;min-width:0}
+#gameScore{text-align:center;gap:8px;line-height:1.25;font-weight:650;font-size:15px;border-bottom:1px solid #ffffff30;padding-bottom:14px}
+#gameScore strong{font-size:19px;white-space:pre-wrap;letter-spacing:-.02em}
+#half{color:#dcf6d9}
+.lineup{align-items:flex-start;gap:8px;text-align:center;line-height:1.25;padding-top:15px;border-top:1px solid #ffffff30}
+.lineup div{font-size:13px;color:#b8d8c6}
+.lineup b{display:block;color:white;font-weight:650;font-size:16px;margin-top:3px}
+.lineup div:first-child{text-align:left}
+.lineup div:last-child{text-align:right}
+.diamond{position:relative;margin:18px auto 5px;width:100%;max-width:510px;aspect-ratio:560/345}
+.diamond svg{display:block;width:100%;height:auto;overflow:visible}
+#runnerDot{transform:translate(428px,193px);transition:transform 560ms cubic-bezier(.3,.15,.28,1),opacity 350ms}
+#cross{display:none}
+.stadium:is([data-state=safe],[data-state=advance],[data-state=out]) #runnerDot{transform:translate(280px,75px)}
+.stadium[data-state=out] #runnerDot circle{fill:#ffbc91}
+.stadium[data-state=out] #cross{display:block}
+.stadium[data-state=end] #runnerDot,.stadium:not([data-state=start]) .pathline{opacity:0}
+.fieldTag{position:absolute;left:69%;top:65%;transform:translateX(-25%);font-size:14px;color:#0b3227;background:#e4fb95;padding:5px 11px;font-weight:750;box-shadow:0 2px 3px #08291a33;border-radius:5px;max-width:44%;line-height:1.2}
+.stadium:not([data-state=start]) .fieldTag{left:50%;top:34%;transform:translateX(-50%)}
+.stadium[data-state=out] .fieldTag{background:#ffbc91}
+.reading{display:flex;flex-direction:column;justify-content:center;padding:30px clamp(24px,3vw,44px);border:1px solid #d9e1d5;border-left:0;min-width:0}
+#situation{margin:0 0 9px}
+#play{font-size:clamp(30px,2.7vw,40px);letter-spacing:-.04em;text-wrap:balance}
+#thought,#blindPrompt{font-size:18px;line-height:1.36;margin:10px 0 0;color:#344f42}
+#verdict{color:#0b553d}
+#factor{font-size:14px;color:#314f3e;margin-top:10px}
+.auditLine{margin:5px 0 12px;color:var(--muted)}
+.gauge{margin:20px 0;padding:17px 0 14px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.gauge figcaption{font-size:16px;margin-bottom:8px}
+.gauge .bar{grid-template-columns:88px 1fr 59px;font-size:15px;margin:9px 0}
+.gauge .bar>div{background:#e8ede6}
+#today i{background:#16724e}
+#winter i{background:#849c90}
+#winter.noForecast>div{visibility:hidden}
+.gauge .bar>div:after{content:"";position:absolute;left:var(--cut);top:-4px;bottom:-4px;border-left:2px dashed #c2692c}
+#mark{font-size:13px;color:var(--muted)}
+#ask,#railTitle{font-size:15px;font-weight:640;letter-spacing:0;color:#294338;margin-bottom:10px}
+#blindPrompt{margin-bottom:36px}
+.choices{display:flex;gap:10px;margin:0}
+.choices button{flex:1;border:1.5px solid #94ae9f;padding:13px 6px;border-radius:9px;font-size:16px;font-weight:700}
+.choices button:hover{background:#edf3eb;text-decoration:none}
+.choices button[aria-pressed=true]{background:#103f32;color:white;border-color:#103f32}
+#result{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:32px;padding:24px 30px;background:#e9efdc;border:1px solid #c5d5bb}
+#outcome{font-size:25px;letter-spacing:-.035em;line-height:1.15;margin-bottom:5px}
+#reveal{font-size:16px;line-height:1.4;margin:0}
+#railTitle{font-size:14px}
+#rail{display:flex;gap:5px;list-style:none;flex-wrap:wrap;padding:0;margin:0}
+#rail li{font-size:13px;background:#fff;padding:4px 8px;border-radius:5px;font-weight:600}
+#rail li:last-child{background:#285e48;color:white}
+.advance{flex-direction:column;gap:12px}
+#next{border-radius:8px;background:#113d32;color:#fff;padding:12px 21px;font-size:15px}
+.record{gap:18px;color:var(--muted);font-size:13px;margin:11px 0 0}
+.bridge{margin-top:24px;gap:22px;border-top:1px solid #c7d6cb;border-bottom:1px solid #c7d6cb;padding:18px 0}
+.bridge strong{font-weight:750;font-size:50px;letter-spacing:-.05em;color:#125d43;line-height:1}
+.bridge p{max-width:600px;font-size:17px;line-height:1.35;margin-right:auto}
+.bridge a{font-size:16px;font-weight:650;text-underline-offset:4px;white-space:nowrap}
+.headline h2{font-size:44px;margin-top:5px}
+#card{scroll-margin-top:8px}
+#test h2{max-width:930px}
+.setup .seg label{font-family:Figtree,sans-serif}
+#steps button,#blind,.choices button{min-height:42px}
+#blind{min-height:28px}
+@media(max-width:940px){
+ .stadium{padding:20px}
+ #gameScore strong,.lineup b{font-size:15px}
+ .gameBox{grid-template-columns:1fr 1fr}
+ .reading{padding:22px}
+ #result{grid-template-columns:1fr 1fr}
+ .advance{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:20px}
+ .bridge p{font-size:15px}
+ .bridge a{font-size:14px}
+ .fieldTag{font-size:12px}
+}
+@media(max-width:800px){
+ .mast{height:60px}
+ .mast nav{display:flex;margin:0;font-size:14px;gap:12px}
+ .mast nav a:first-child{display:none}
+ .brand{font-size:22px}
+ .gameBox{grid-template-columns:1fr}
+ #steps button{font-size:12px;gap:5px}
+ #steps button span{width:17px;height:17px;font-size:11px}
+ .opening{display:block;position:relative;margin-bottom:16px}
+ .opening p:last-child{font-size:16px;line-height:1.36}
+ #blind{position:absolute;right:0;top:-5px;font-size:13px}
+ .stadium{padding:15px 18px}
+ .diamond{max-width:345px;margin:8px auto 0}
+ .reading{border-left:1px solid #d9e1d5}
+ #result{grid-template-columns:1fr;padding:20px;gap:14px}
+ .bridge{flex-wrap:wrap;gap:8px 14px}
+ .bridge p{flex:1;min-width:200px}
+ .record{display:block}
+ .record span{display:block}
+ .headline h2{font-size:34px}
+ .headline .intro br{display:none}
+ #gameScore{padding-bottom:8px}
+ .lineup{padding-top:8px}
+ #replay{padding-top:19px}
+}
+@media(max-width:550px){
+ .mast .print{font-size:0;gap:0;padding:9px}
+ .mast nav{font-size:13px;gap:10px}
+ .mast .brand{font-size:20px}
+ .mast .brand svg{width:27px;height:27px}
+ .gameLabel,#situation{font-size:12px;letter-spacing:0}
+ h1{font-size:clamp(23px,6.95vw,36px);margin:8px 0 6px}
+ .opening{margin-bottom:12px}
+ .opening p:last-child{font-size:15px;line-height:1.3}
+ #steps button{font-size:10px;gap:4px;flex-direction:column;padding:7px 0;min-width:0}
+ #steps button span{font-size:12px;width:18px;height:18px}
+ .diamond{max-width:246px}
+ #gameScore strong{font-size:15px}
+ #gameScore{font-size:13px}
+ .lineup div{font-size:11px}
+ .lineup b{font-size:12px}
+ .fieldTag{font-size:11px;padding:4px 6px}
+ .reading{padding:14px 16px}
+ #play{font-size:27px}
+ #situation{margin-bottom:5px}
+ #thought,#blindPrompt{font-size:16px;margin-top:6px}
+ .gauge{margin:10px 0;padding:8px 0}
+ .gauge figcaption{font-size:15px}
+ .gauge .bar{font-size:14px;grid-template-columns:74px 1fr 50px;margin:6px 0}
+ #mark{font-size:12px}
+ #ask{font-size:14px;margin-bottom:7px}
+ .choices button{padding:10px 4px;font-size:15px}
+ .record{font-size:12px}
+ .bridge strong{font-size:39px}
+ .advance{justify-content:space-between}
+}
+@media(max-width:365px){
+ .mast .brand{font-size:17px}
+ .mast nav{gap:8px;font-size:12px}
+ #steps button{font-size:9px}
+ #gameScore strong{font-size:13px}
+}
+@media print{
+ #replay,.mast nav{display:none!important}
+ .headline h2{font-size:26px}
+ .brand{font-size:18px}
+ .mast{height:36px}
+ .tag{font-size:11px}
+ .setup .seg label{font-size:12px}
+ .headline .intro{font-size:11px}
+ .playPrint #replay,.playPrint #test{display:block!important;border:none;margin:0;padding:12px 0 0}
+ .playPrint #steps,.playPrint #card,.playPrint .grid,.playPrint #plan,.playPrint .bridge,.playPrint .actions,.playPrint .opening p:last-child,.playPrint .advance{display:none!important}
+ .playPrint .gameBox{grid-template-columns:1.05fr 1fr;border-radius:10px}
+ .playPrint .opening{margin-bottom:10px}
+ .playPrint .opening p:last-child{display:block!important;font-size:12px}
+ .playPrint h1{font-size:29px;margin:3px 0}
+ .playPrint .gameLabel,.playPrint #situation,.playPrint #half,.playPrint .lineup div,.playPrint #mark{font-size:11px}
+ .playPrint .stadium,.playPrint .reading{padding:14px}
+ .playPrint .lineup b,.playPrint #gameScore strong,.playPrint #thought,.playPrint #blindPrompt,.playPrint .gauge figcaption{font-size:13px}
+ .playPrint #play{font-size:22px}
+ .playPrint .diamond{margin:7px auto 3px;width:94%}
+ .playPrint #gameScore{padding-bottom:8px}
+ .playPrint .lineup{padding-top:6px}
+ .playPrint .fieldTag{font-size:11px}
+ .playPrint .gauge{margin:8px 0 0;padding:7px 0}
+ .playPrint .gauge .bar{font-size:12px;grid-template-columns:72px 1fr 44px}
+ .playPrint #result{grid-template-columns:1fr 1.1fr;padding:14px;gap:16px}
+ .playPrint #outcome{font-size:19px}
+ .playPrint #railTitle,.playPrint #factor,.playPrint #reveal{font-size:12px;line-height:1.3}
+ .playPrint #rail li{font-size:10px;padding:3px 6px}
+ .playPrint #factor{margin-top:6px}
+ .playPrint .record{display:flex;font-size:10px}
+ .playPrint #test h2{font-size:23px;margin:4px 0 6px}
+ .playPrint .evidence{margin:8px 0;gap:15px;padding:10px 14px}
+ .playPrint .evidence .bar{margin:4px 0}
+ .playPrint .fine,.playPrint #added,.playPrint .auditLine{font-size:11px;margin:6px 0}
+}
